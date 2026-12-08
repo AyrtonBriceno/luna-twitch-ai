@@ -29,14 +29,15 @@ class LunaTwitchBot(commands.Bot):
 
         self.memory.add_user_message(usuario, texto_chat)
 
-        # Generar respuesta con la llama
         texto_luna = self.ai.get_response(self.memory.get_history())
         print(f"Luna: {texto_luna}")
 
-        # Enviar el texto al chat de Twitch
-        await message.channel.send(texto_luna)
-        
-        # NUEVO
+        with open("subtitulos.txt", "w", encoding="utf-8") as archivo_texto:
+            archivo_texto.write(texto_luna)
+            
         await self.voice.speak(texto_luna)
+        
+        with open("subtitulos.txt", "w", encoding="utf-8") as archivo_texto:
+            archivo_texto.write("")
 
         self.memory.add_ai_message(texto_luna)

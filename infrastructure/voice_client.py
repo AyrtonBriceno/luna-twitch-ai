@@ -18,7 +18,7 @@ class VoiceClient:
             print("🔊 Luna está hablando...")
             
             #audio con edge-tts
-            communicate = edge_tts.Communicate(text, self.voice)
+            communicate = edge_tts.Communicate(text, self.voice, rate='+20%', pitch='+15Hz', volume='+75%')
             await communicate.save(self.audio_file)
             
             #reproductor de sonido
