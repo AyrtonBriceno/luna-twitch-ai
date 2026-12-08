@@ -1,0 +1,6 @@
+twitchio
+google-generativeai
+edge-tts
+pygame
+python-dotenv
+ollama  # Used by legacy CLI prototype (backup/streamer.py)
